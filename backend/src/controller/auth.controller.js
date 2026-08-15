@@ -108,7 +108,7 @@ async function getme(req,res) {
     }
     res.status(200).json({
         message:"User fetched Successfully",
-        userdata:{
+        user:{
             id: user._id,
             username: user.username,
             email: user.email,

@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext,useEffect } from "react";
 import { AuthContext } from "../auth.context.jsx";
 import { login,register,logout,getme } from "../services/auth.api.js";
 
@@ -39,6 +39,22 @@ export const useAuth = () => {
             setloading(false)
         }
     }
+
+    useEffect(()=>{
+        const getanssetuser = async()=>{
+            try {
+                const data = await getme();
+                setuser(data.user);
+            } catch (err) {
+                console.log("No active session");
+                setuser(null);
+            } finally {
+                setloading(false);
+            }
+        }
+        getanssetuser()
+
+    },[])
 
     return {user,loading,handleregister,handlelogin,handlelogout}
 }

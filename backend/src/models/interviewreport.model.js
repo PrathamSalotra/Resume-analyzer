@@ -90,6 +90,11 @@ const preparationplanschema = new mongoose.Schema({
 },{_id:false})
 
 const interviewschema = new mongoose.Schema({
+    user:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref:'user',
+        required:[true,"User required to store the data"]
+    },
     jobdescription:{
         type: String,
         required:[true,"job description in required"]
@@ -106,7 +111,7 @@ const interviewschema = new mongoose.Schema({
         max: [100, "match score cannot be greater than 100"],
     },
     technicalquestions:[technicalquestionschema],
-    behaviorquestions:[behaviourquestionschema],
+    behaviourquestions:[behaviourquestionschema],
     skillgap:[skillgapschema],
     preparationplan: [preparationplanschema],
 })

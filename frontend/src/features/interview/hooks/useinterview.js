@@ -1,6 +1,7 @@
+import { useParams } from "react-router-dom";
 import { Interviewcontext } from "../interview.context";
-import { generateinterviewreport, getallinterviewreport, getreportbyid } from "../services/interview.api";
-import React, { useContext } from 'react';
+import { generateinterviewreport, getallinterviewreport, getreportbyid as apiGetReportById } from "../services/interview.api";
+import React, { useContext, useEffect } from 'react';
 
 export const useinterview = () => {
     const context = useContext(Interviewcontext)
@@ -12,38 +13,53 @@ export const useinterview = () => {
 
     const generatereport = async ({ jobdescription, selfdescription, resume }) => {
         setloading(true)
+        let result = null
         try {
-            const result = await generateinterviewreport({ jobdescription, selfdescription, resume })
+            result = await generateinterviewreport({ jobdescription, selfdescription, resume })
             setreport(result.interviewreport)
         } catch (err) {
             console.log(err)
         } finally {
             setloading(false)
         }
+        return result.interviewreport
     }
     const getallreport = async () => {
         setloading(true)
+        let result = null
         try {
-            const result = await getallinterviewreport();
+            result = await getallinterviewreport();
             setreports(result.allreport)
         } catch (err) {
             console.log(err)
         } finally {
             setloading(false)
         }
+        return result?.allreport
     }
 
     const getreportbyid = async (interviewid) => {
         setloading(true)
+        let result = null
         try {
-            const result = await getreportbyid(interviewid);
+            result = await apiGetReportById(interviewid);
             setreport(result.interviewreport)
         } catch (err) {
             console.log(err)
         } finally {
             setloading(false)
         }
+        console.log(result?.interviewreport)
+        return result?.interviewreport
     }
+
+    const { interviewid } = useParams();
+
+    useEffect(() => {
+        if (interviewid) {
+            getreportbyid(interviewid)
+        }
+    }, [interviewid])
 
     return {
         generatereport,

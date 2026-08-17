@@ -20,11 +20,11 @@ export const generateinterviewreport = async ({ jobdescription, resume, selfdesc
 }
 
 export const getallinterviewreport = async () => {
-    const response = await api.get("/api/interview/get")
+    const response = await api.get("/api/interview/report")
     return response.data
 }
 
 export const getreportbyid = async (interviewid) => {
-    const response = await api.get(`/api/interview/get/${interviewid}`)
+    const response = await api.get(`/api/interview/report/${interviewid}`)
     return response.data
 }

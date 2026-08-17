@@ -1,15 +1,23 @@
-import React from 'react'
+import React, { useState, useRef } from 'react'
 import "../style/home.scss"
+import { useinterview } from '../hooks/useinterview'
 
 const Home = () => {
+    const { generatereport, loading } = useinterview();
+
+    const [jobdescription, setjobdescription] = useState("");
+    const [selfdescription, setselfdescription] = useState("");
+
     return (
         <main className='home'>
             <div className="interview-container">
                 <div className='left-section'>
                     <label className='section-label' htmlFor="jobdescription">Job Description</label>
-                    <textarea 
-                        name="jobdescription" 
-                        id="jobdescription" 
+                    <textarea
+                        value={jobdescription}
+                        onChange={(e) => setjobdescription(e.target.value)}
+                        name="jobdescription"
+                        id="jobdescription"
                         placeholder="Paste the job description here for analysis..."
                     ></textarea>
                 </div>
@@ -28,9 +36,11 @@ const Home = () => {
 
                     <div className='self-description-section'>
                         <label className='section-label' htmlFor="selfdescription">Self Description</label>
-                        <textarea 
-                            name="selfdescription" 
-                            id="selfdescription" 
+                        <textarea
+                            value={selfdescription}
+                            onChange={(e) => setselfdescription(e.target.value)}
+                            name="selfdescription"
+                            id="selfdescription"
                             placeholder="Briefly describe yourself, your goals, and your strengths..."
                         ></textarea>
                     </div>

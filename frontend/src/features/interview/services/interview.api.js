@@ -1,0 +1,30 @@
+const axios = require("axios")
+
+const api = axios.create({
+    baseURL: "http://localhost:3000",
+    withCredentials: true,
+})
+
+export const generateinterviewreport = async ({ jobdescription, resume, selfdescription }) => {
+    const formdata = new FormData();
+    formdata.append("jobdescription", jobdescription)
+    formdata.append("selfdescription", selfdescription)
+    formdata.append("resume", resume)
+    const response = await api.post("/api/interview/generate", formdata, {
+        headers: {
+            "Content-Type": "multipart/form-data"
+        }
+    })
+
+    return response.data
+}
+
+export const getallinterviewreport = async () => {
+    const response = await api.get("/api/interview/get")
+    return response.data
+}
+
+export const getreportbyid = async (interviewid) => {
+    const response = await api.get(`/api/interview/get/${interviewid}`)
+    return response.data
+}

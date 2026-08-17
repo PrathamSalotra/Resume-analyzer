@@ -1,6 +1,6 @@
 const interviewreportmodel = require("../models/interviewreport.model");
 const pdfparse = require("pdf-parse")
-const generateinterviewreport = require("../services/ai.service")
+const { generateinterviewreport, generateresumepdf } = require("../services/ai.service")
 
 async function generateinterviewreportcontroller(req, res) {
     const resumecontent = await (new pdfparse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
@@ -52,4 +52,24 @@ async function getallinterviewreportcontroller(req, res) {
         allreport
     })
 }
-module.exports = { generateinterviewreportcontroller, getinterviewreportbyidcontroller, getallinterviewreportcontroller }
+
+async function generatepdffromhtmlcontroller(req, res) {
+    const { interviewid } = req.params
+    const interviewreport = await interviewreportmodel.findById(interviewid)
+
+    if (!interviewreport) {
+        return res.status(404).json({
+            message: "Interview report not found"
+        })
+    }
+
+    const { resume, jobdescription, selfdescription } = interviewreport
+    const pdfbuffer = await generateresumepdf({ resume, jobdescription, selfdescription })
+    res.set({
+        "content-type": "application/pdf",
+        "content-disposition": `attachment; filename=resume_${interviewid}.pdf`
+    })
+    res.send(pdfbuffer)
+}
+
+module.exports = { generateinterviewreportcontroller, getinterviewreportbyidcontroller, getallinterviewreportcontroller, generatepdffromhtmlcontroller }

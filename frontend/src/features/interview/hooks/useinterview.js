@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { Interviewcontext } from "../interview.context";
-import { generateinterviewreport, getallinterviewreport, getreportbyid as apiGetReportById } from "../services/interview.api";
+import { generateinterviewreport, getallinterviewreport, getreportbyid as apiGetReportById, generatepdf } from "../services/interview.api";
 import React, { useContext, useEffect } from 'react';
 
 export const useinterview = () => {
@@ -53,6 +53,27 @@ export const useinterview = () => {
         return result?.interviewreport
     }
 
+    const generatepdffromhtml = async (interviewid) => {
+        setloading(true)
+        let result = null
+        try {
+            result = await generatepdf(interviewid)
+            const url = window.URL.createObjectURL(new Blob([result], { type: 'application/pdf' }))
+            const link = document.createElement("a")
+            link.href = url
+            link.download = `interview_report_${interviewid}.pdf`
+            document.body.appendChild(link)
+            link.click()
+            link.remove()
+            window.URL.revokeObjectURL(url)
+        }
+        catch (err) {
+            console.log(err)
+        } finally {
+            setloading(false)
+        }
+    }
+
     const { interviewid } = useParams();
 
     useEffect(() => {
@@ -67,6 +88,7 @@ export const useinterview = () => {
         generatereport,
         getallreport,
         getreportbyid,
+        generatepdffromhtml,
         loading,
         report,
         reports

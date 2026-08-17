@@ -1,5 +1,5 @@
 const express = require('express');
-const { generateinterviewreportcontroller, getinterviewreportbyidcontroller, getallinterviewreportcontroller } = require('../controller/interview.controller');
+const { generateinterviewreportcontroller, getinterviewreportbyidcontroller, getallinterviewreportcontroller, generatepdffromhtmlcontroller } = require('../controller/interview.controller');
 const { authtoken } = require('../middleware/auth.middleware');
 const upload = require('../middleware/file.middleware');
 
@@ -18,5 +18,7 @@ interviewrouter.post('/generate', authtoken, upload.single('resume'), generatein
 interviewrouter.get('/report/:interviewid', authtoken, getinterviewreportbyidcontroller)
 
 interviewrouter.get('/report', authtoken, getallinterviewreportcontroller)
+
+interviewrouter.post("/resume/pdf/:interviewid", authtoken, generatepdffromhtmlcontroller)
 
 module.exports = interviewrouter

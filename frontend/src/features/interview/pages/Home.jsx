@@ -4,7 +4,7 @@ import { useinterview } from '../hooks/useinterview'
 import { useNavigate } from 'react-router-dom'
 
 const Home = () => {
-    const { generatereport, loading, reports } = useinterview();
+    const { generatereport, loading, reports, generatepdffromhtml } = useinterview();
 
     const [jobdescription, setjobdescription] = useState("");
     const [selfdescription, setselfdescription] = useState("");
@@ -80,7 +80,10 @@ const Home = () => {
                     <div key={report._id} className='report-card'>
                         <h2>{report.title || 'Untitled Position'}</h2>
                         <p>Generated on {new Date(report.createdAt).toDateString()}</p>
-                        <button onClick={() => navigate(`/interview/${report._id}`)}>View Report</button>
+                        <div className='action-buttons'>
+                            <button onClick={() => navigate(`/interview/${report._id}`)}>View Report</button>
+                            <button className='secondary' onClick={() => generatepdffromhtml(report._id)}>Download PDF</button>
+                        </div>
                     </div>
                 ))}
             </div>

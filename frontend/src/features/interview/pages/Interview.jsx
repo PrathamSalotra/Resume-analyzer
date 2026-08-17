@@ -92,7 +92,7 @@ import { useinterview } from '../hooks/useinterview';
 
 const Interview = () => {
   const [activenav, setactivenav] = useState("technical")
-  const { report, loading } = useinterview()
+  const { report, loading, generatepdffromhtml } = useinterview()
   const { interviewid } = useParams();
   if (loading || !report) {
     return (<main className="loading-screen">
@@ -108,6 +108,9 @@ const Interview = () => {
           <div className='header-copy'>
             <p className='eyebrow'>Interview report</p>
             <h1>Candidate Evaluation</h1>
+            <button className='download-btn' onClick={() => generatepdffromhtml(interviewid)}>
+              Download PDF
+            </button>
           </div>
 
           <div className='score-card'>

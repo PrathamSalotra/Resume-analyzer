@@ -58,6 +58,8 @@ export const useinterview = () => {
     useEffect(() => {
         if (interviewid) {
             getreportbyid(interviewid)
+        } else {
+            getallreport()
         }
     }, [interviewid])
 

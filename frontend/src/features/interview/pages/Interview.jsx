@@ -92,11 +92,11 @@ import { useinterview } from '../hooks/useinterview';
 
 const Interview = () => {
   const [activenav, setactivenav] = useState("technical")
-  const { report, getreportbyid, loading } = useinterview()
+  const { report, loading } = useinterview()
   const { interviewid } = useParams();
   if (loading || !report) {
-    return (<main>
-      <h1>Loading your interview report...</h1>
+    return (<main className="loading-screen">
+      <h1>Loading...</h1>
     </main>)
   }
 
@@ -111,11 +111,13 @@ const Interview = () => {
           </div>
 
           <div className='score-card'>
-            <span className='score-label'>Match Score</span>
+            <div className='score-info'>
+              <span className='score-label'>Match Score</span>
+              <small>ID: {interviewid}</small>
+            </div>
             <div className='score-badge'>
               <span>{report.matchscore}%</span>
             </div>
-            <small>Interview ID: {interviewid}</small>
           </div>
         </header>
 

@@ -4,7 +4,7 @@ import { useinterview } from '../hooks/useinterview'
 import { useNavigate } from 'react-router-dom'
 
 const Home = () => {
-    const { generatereport, loading } = useinterview();
+    const { generatereport, loading, reports } = useinterview();
 
     const [jobdescription, setjobdescription] = useState("");
     const [selfdescription, setselfdescription] = useState("");
@@ -29,7 +29,7 @@ const Home = () => {
     if (loading) {
         return (
             <main className='loading-screen'>
-                <h1>Loading interview plan...</h1>
+                <h1>Loading...</h1>
             </main>
         )
     }
@@ -73,6 +73,16 @@ const Home = () => {
 
                     <button onClick={preventreload} className='button primary-button'>Generate Interview Report</button>
                 </div>
+            </div>
+            <div className='reports-list'>
+                <h3>Previous Reports</h3>
+                {reports && reports.length > 0 && reports.map((report) => (
+                    <div key={report._id} className='report-card'>
+                        <h2>{report.title || 'Untitled Position'}</h2>
+                        <p>Generated on {new Date(report.createdAt).toDateString()}</p>
+                        <button onClick={() => navigate(`/interview/${report._id}`)}>View Report</button>
+                    </div>
+                ))}
             </div>
         </main>
     )

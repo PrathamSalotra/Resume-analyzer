@@ -32,7 +32,10 @@ async function registeruser(req, res) {
     }, process.env.JWT_SECRET, {
         expiresIn: '7d'
     })
-    res.cookie("token", token)
+    res.cookie("token", token, {
+        sameSite: 'none',
+        secure: true
+    })
 
     res.status(201).json({
         message: "User registered successfully",
@@ -73,7 +76,10 @@ async function loginuser(req, res) {
     }, process.env.JWT_SECRET, {
         expiresIn: '7d'
     })
-    res.cookie("token", token)
+    res.cookie("token", token, {
+        sameSite: 'none',
+        secure: true
+    })
 
     res.status(200).json({
         message: "User login successfully",
@@ -92,7 +98,10 @@ async function logoutuser(req, res) {
             token
         })
     }
-    res.clearCookie("token")
+    res.clearCookie("token", {
+        sameSite: 'none',
+        secure: true
+    })
     res.status(200).json({
         message: "user logged out successfully"
     })

@@ -59,12 +59,17 @@ export const useinterview = () => {
         try {
             const result = await generatepdf(interviewid)
             if (result && result.html) {
-                const printWindow = window.open('', '', 'height=800,width=800');
-                printWindow.document.write(result.html);
-                printWindow.document.close();
-                printWindow.onload = () => {
-                    printWindow.print();
-                }
+                const iframe = document.createElement('iframe');
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+                iframe.contentDocument.write(result.html);
+                iframe.contentDocument.close();
+                setTimeout(() => {
+                    iframe.contentWindow.print();
+                    setTimeout(() => {
+                        document.body.removeChild(iframe);
+                    }, 2000);
+                }, 500);
             }
         }
         catch (err) {

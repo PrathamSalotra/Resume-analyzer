@@ -42,7 +42,7 @@ const Login = () => {
                             <div className="relative">
                                 <span className="material-symbols-outlined absolute inset-y-0 left-0 pl-3 flex items-center text-text-muted pointer-events-none">mail</span>
                                 <input
-                                    className="input-field block w-full pl-10 pr-3 py-3 rounded text-body-md font-body-md focus:ring-0"
+                                    className="input-field block w-full pl-10 pr-3 py-3 rounded text-black font-body-md focus:ring-0"
                                     id="email"
                                     name="email"
                                     placeholder="you@company.com"
@@ -66,7 +66,7 @@ const Login = () => {
                             <div className="relative">
                                 <span className="material-symbols-outlined absolute inset-y-0 left-0 pl-3 flex items-center text-text-muted pointer-events-none">lock</span>
                                 <input
-                                    className="input-field block w-full pl-10 pr-3 py-3 rounded text-body-md font-body-md focus:ring-0"
+                                    className="input-field block w-full pl-10 pr-3 py-3 rounded text-black font-body-md focus:ring-0"
                                     id="password"
                                     name="password"
                                     placeholder="••••••••"

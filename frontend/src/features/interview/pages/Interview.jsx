@@ -4,7 +4,7 @@ import { useinterview } from '../hooks/useinterview';
 import { DashboardLayout } from '../../../components/DashboardLayout';
 
 const Interview = () => {
-    const { report, loading, generatepdffromhtml } = useinterview();
+    const { report, loading } = useinterview();
     const { interviewid } = useParams();
 
     if (loading || !report) {
@@ -65,14 +65,6 @@ const Interview = () => {
                                     <span className="text-xl font-bold text-brand-red">{report.matchscore}%</span>
                                 </div>
                             </div>
-                        </div>
-                        <button
-                            onClick={() => generatepdffromhtml(interviewid)}
-                            className="hidden md:flex border border-brand-red text-on-background hover:bg-brand-red hover:text-white hover:border-transparent px-6 py-3 rounded-lg font-semibold transition-colors items-center gap-2 whitespace-nowrap h-fit"
-                        >
-                            <span className="material-symbols-outlined">download</span>
-                            Download PDF
-                        </button>
                     </div>
                 </div>
                 

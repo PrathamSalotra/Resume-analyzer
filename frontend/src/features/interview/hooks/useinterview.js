@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { Interviewcontext } from "../interview.context";
-import { generateinterviewreport, getallinterviewreport, getreportbyid as apiGetReportById, generatepdf, deletereport as apiDeleteReport } from "../services/interview.api";
+import { generateinterviewreport, getallinterviewreport, getreportbyid as apiGetReportById, deletereport as apiDeleteReport } from "../services/interview.api";
 import React, { useContext, useEffect } from 'react';
 
 export const useinterview = () => {
@@ -53,32 +53,6 @@ export const useinterview = () => {
         return result?.interviewreport
     }
 
-    const generatepdffromhtml = async (interviewid) => {
-        setloading(true)
-        let result = null
-        try {
-            const result = await generatepdf(interviewid)
-            if (result && result.html) {
-                const iframe = document.createElement('iframe');
-                iframe.style.display = 'none';
-                document.body.appendChild(iframe);
-                iframe.contentDocument.write(result.html);
-                iframe.contentDocument.close();
-                setTimeout(() => {
-                    iframe.contentWindow.print();
-                    setTimeout(() => {
-                        document.body.removeChild(iframe);
-                    }, 2000);
-                }, 500);
-            }
-        }
-        catch (err) {
-            console.log(err)
-        } finally {
-            setloading(false)
-        }
-    }
-
     const deletereport = async (interviewid) => {
         setloading(true)
         try {
@@ -105,7 +79,6 @@ export const useinterview = () => {
         generatereport,
         getallreport,
         getreportbyid,
-        generatepdffromhtml,
         deletereport,
         loading,
         report,

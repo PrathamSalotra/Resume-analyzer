@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { useAuth } from "../features/auth/hooks/useauth";
+import { useAuth } from "../features/auth/hooks/useAuth.js";
 
 export const DashboardLayout = ({ children }) => {
     const { handlelogout, user } = useAuth();

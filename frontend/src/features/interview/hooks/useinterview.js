@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { Interviewcontext } from "../interview.context";
-import { generateinterviewreport, getallinterviewreport, getreportbyid as apiGetReportById, generatepdf } from "../services/interview.api";
+import { generateinterviewreport, getallinterviewreport, getreportbyid as apiGetReportById, generatepdf, deletereport as apiDeleteReport } from "../services/interview.api";
 import React, { useContext, useEffect } from 'react';
 
 export const useinterview = () => {
@@ -22,7 +22,7 @@ export const useinterview = () => {
         } finally {
             setloading(false)
         }
-        return result.interviewreport
+        return result?.interviewreport
     }
     const getallreport = async () => {
         setloading(true)
@@ -74,6 +74,18 @@ export const useinterview = () => {
         }
     }
 
+    const deletereport = async (interviewid) => {
+        setloading(true)
+        try {
+            await apiDeleteReport(interviewid);
+            setreports(prev => prev.filter(r => r._id !== interviewid));
+        } catch (err) {
+            console.log(err)
+        } finally {
+            setloading(false)
+        }
+    }
+
     const { interviewid } = useParams();
 
     useEffect(() => {
@@ -89,6 +101,7 @@ export const useinterview = () => {
         getallreport,
         getreportbyid,
         generatepdffromhtml,
+        deletereport,
         loading,
         report,
         reports

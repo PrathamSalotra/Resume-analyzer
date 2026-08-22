@@ -1,218 +1,182 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import '../style/interview.scss';
 import { useinterview } from '../hooks/useinterview';
-
-// const report = {
-//   matchscore: 85,
-//   technicalquestions: [
-//     {
-//       question: 'How do you handle user authentication and authorization using JWT and secure cookies in a Node.js and Express application?',
-//       intention: 'To verify the candidate\'s understanding of secure session management, token storage (cookies vs local storage), and Express middleware implementation.',
-//       answer: 'Explain the process of generating a JWT upon successful login, setting it inside an HttpOnly, secure, and SameSite cookie on the client side. Mention creating a custom Express middleware to extract the token from the cookies, verify it using a secret key, and attach the decoded user payload to the request object for downstream controllers.'
-//     },
-//     {
-//       question: 'What is the difference between MongoDB and PostgreSQL, and when would you choose one over the other?',
-//       intention: 'To assess the candidate\'s database design knowledge across both NoSQL (Document-based) and Relational paradigms, as required by the job description.',
-//       answer: 'Explain that MongoDB is a NoSQL document database ideal for unstructured or semi-structured data requiring high scalability and rapid schema evolution. PostgreSQL is a relational database best suited for structured data requiring complex queries, ACID compliance, and strict schema definitions with foreign key relations. Mention using MongoDB for flexible JSON-like documents and PostgreSQL for relational data models.'
-//     },
-//     {
-//       question: 'How do you optimize React application performance for rendering large lists or complex component trees?',
-//       intention: 'To evaluate the candidate\'s frontend optimization skills and React lifecycle knowledge.',
-//       answer: 'Discuss techniques such as using React.memo for preventing unnecessary re-renders, useCallback and useMemo hooks for memoizing functions and expensive calculations, virtualization libraries for rendering large lists, and lazy loading components using React.lazy and Suspense.'
-//     }
-//   ],
-//   behaviourquestions: [
-//     {
-//       question: 'Tell me about a time when you had to learn a new technology quickly to complete a project or internship task.',
-//       intention: 'To gauge the candidate\'s self-learning capabilities, adaptability, and approach to overcoming knowledge gaps.',
-//       answer: 'Use the STAR method (Situation, Task, Action, Result). Describe the project context (e.g., building the RAG chatbot or full-stack messenger), the specific technology you had to learn on the fly (like LangChain or Tailwind CSS), the steps you took to study and implement it, and the successful outcome of the project.'
-//     },
-//     {
-//       question: 'Can you describe a situation where you debugged a difficult issue in a web application?',
-//       intention: 'To understand the candidate\'s problem-solving methodology, debugging skills, and patience under pressure.',
-//       answer: 'Share a specific scenario involving an elusive bug in a full-stack application (such as an API communication error or state synchronization issue in React). Explain how you reproduced the issue, checked server logs, used browser developer tools or console logging to isolate the root cause, and successfully applied a fix.'
-//     }
-//   ],
-//   skillgap: [
-//     { skill: 'Docker', severity: 'medium' },
-//     { skill: 'PostgreSQL', severity: 'medium' },
-//     { skill: 'TypeScript', severity: 'low' },
-//     { skill: 'Automated Testing (Jest)', severity: 'medium' },
-//     { skill: 'CI/CD pipelines', severity: 'low' }
-//   ],
-//   preparationplan: [
-//     {
-//       day: 1,
-//       focus: 'PostgreSQL Fundamentals',
-//       task: [
-//         'Review PostgreSQL basic queries, joins, and indexing.',
-//         'Practice setting up tables, foreign keys, and constraints.',
-//         'Integrate PostgreSQL with a basic Express application using a node driver like pg or an ORM like Prisma/Sequelize.'
-//       ]
-//     },
-//     {
-//       day: 2,
-//       focus: 'Docker Basics',
-//       task: [
-//         'Learn core Docker concepts: containers, images, Dockerfiles, and Docker Compose.',
-//         'Containerize a simple Node.js and MongoDB application.',
-//         'Practice running multi-container applications using docker-compose.'
-//       ]
-//     },
-//     {
-//       day: 3,
-//       focus: 'Automated Testing & Security',
-//       task: [
-//         'Learn basics of testing Node.js APIs using Jest and Supertest.',
-//         'Review JWT authentication flow and best practices for secure HTTP-only cookies.',
-//         'Write unit tests for at least two backend endpoints.'
-//       ]
-//     },
-//     {
-//       day: 4,
-//       focus: 'TypeScript Basics',
-//       task: [
-//         'Learn basic TypeScript syntax, types, interfaces, and generics.',
-//         'Convert a small JavaScript function/module into TypeScript.',
-//         'Understand how to use TypeScript with Express and React.'
-//       ]
-//     },
-//     {
-//       day: 5,
-//       focus: 'Mock Interview & Project Revision',
-//       task: [
-//         'Review resume projects, specifically focusing on API design, state management in React, and database queries.',
-//         'Practice behavioral interview questions using the STAR method.',
-//         'Do a final code and portfolio review.'
-//       ]
-//     }
-//   ]
-// };
+import { DashboardLayout } from '../../../components/DashboardLayout';
 
 const Interview = () => {
-  const [activenav, setactivenav] = useState("technical")
-  const { report, loading, generatepdffromhtml } = useinterview()
-  const { interviewid } = useParams();
-  if (loading || !report) {
-    return (<main className="loading-screen">
-      <h1>Loading...</h1>
-    </main>)
-  }
+    const { report, loading, generatepdffromhtml } = useinterview();
+    const { interviewid } = useParams();
 
+    if (loading || !report) {
+        return (
+            <DashboardLayout>
+                <main className="pt-24 pb-12 px-6 md:px-12 max-w-7xl mx-auto flex items-center justify-center min-h-[50vh]">
+                    <h2 className="text-on-surface font-headline-sm">Loading...</h2>
+                </main>
+            </DashboardLayout>
+        );
+    }
 
-  return (
-    <main className='interview-report-page'>
-      <div className='report-shell'>
-        <header className='report-header'>
-          <div className='header-copy'>
-            <p className='eyebrow'>Interview report</p>
-            <h1>Candidate Evaluation</h1>
-            <button className='download-btn' onClick={() => generatepdffromhtml(interviewid)}>
-              Download PDF
-            </button>
-          </div>
+    const radius = 40;
+    const circumference = 2 * Math.PI * radius;
+    const strokeDashoffset = circumference - (report.matchscore / 100) * circumference;
 
-          <div className='score-card'>
-            <div className='score-info'>
-              <span className='score-label'>Match Score</span>
-              <small>ID: {interviewid}</small>
-            </div>
-            <div className='score-badge'>
-              <span>{report.matchscore}%</span>
-            </div>
-          </div>
-        </header>
+    const getSeverityStyles = (severity) => {
+        switch (severity?.toLowerCase()) {
+            case 'high':
+                return 'bg-red-900/30 text-red-400 border border-red-900/50';
+            case 'medium':
+                return 'bg-yellow-900/30 text-yellow-500 border border-yellow-900/50';
+            case 'low':
+                return 'bg-green-900/30 text-green-400 border border-green-900/50';
+            default:
+                return 'bg-surface-container-high text-on-surface-variant border border-border-subtle';
+        }
+    };
 
-        <section className='report-grid'>
-          <div className='left-column'>
-            <div className='section-card'>
-              <div className='section-header'>
-                <h2>Technical Questions</h2>
-              </div>
-
-              <div className='question-list'>
-                {report.technicalquestions.map((item, index) => (
-                  <article key={index} className='question-card'>
-                    <p className='question-number'>Q{index + 1}</p>
-                    <h3>{item.question}</h3>
-                    <div className='answer-block'>
-                      <span className='label'>Intention</span>
-                      <p>{item.intention}</p>
+    return (
+        <DashboardLayout>
+            <main className="pt-24 pb-12 px-6 md:px-12 max-w-7xl mx-auto w-full">
+                {/* Header Section */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p className="text-brand-red font-label-caps uppercase tracking-widest mb-2">Interview Report</p>
+                        <h1 className="font-headline-lg text-headline-lg font-bold text-on-background">Candidate Evaluation</h1>
                     </div>
-                    <div className='answer-block'>
-                      <span className='label'>Answer</span>
-                      <p>{item.answer}</p>
+                    <div className="flex items-center gap-6 w-full md:w-auto">
+                        {/* Match Score Card */}
+                        <div className="bg-surface-card border border-border-subtle rounded-xl p-6 flex items-center justify-between gap-8 flex-grow md:flex-grow-0 shadow-lg">
+                            <div>
+                                <h3 className="text-on-surface-variant text-sm uppercase tracking-wider font-semibold mb-1">Match Score</h3>
+                                <p className="text-text-muted text-xs font-mono">ID: {interviewid}</p>
+                            </div>
+                            <div className="relative w-20 h-20">
+                                <svg className="w-full h-full" viewBox="0 0 100 100">
+                                    <circle className="text-[#333333] stroke-current" cx="50" cy="50" fill="transparent" r="40" strokeWidth="8"></circle>
+                                    <circle
+                                        className="text-brand-red progress-ring__circle stroke-current"
+                                        cx="50" cy="50" fill="transparent" r="40"
+                                        strokeDasharray={circumference}
+                                        strokeDashoffset={strokeDashoffset}
+                                        strokeLinecap="round" strokeWidth="8"
+                                    ></circle>
+                                </svg>
+                                <div className="absolute inset-0 flex items-center justify-center">
+                                    <span className="text-xl font-bold text-brand-red">{report.matchscore}%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            onClick={() => generatepdffromhtml(interviewid)}
+                            className="hidden md:flex border border-brand-red text-on-background hover:bg-brand-red hover:text-white hover:border-transparent px-6 py-3 rounded-lg font-semibold transition-colors items-center gap-2 whitespace-nowrap h-fit"
+                        >
+                            <span className="material-symbols-outlined">download</span>
+                            Download PDF
+                        </button>
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
+                </div>
+                
+                <hr className="border-border-subtle mb-12" />
 
-            <div className='section-card'>
-              <div className='section-header'>
-                <h2>Behavioral Questions</h2>
-              </div>
+                {/* Content Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    {/* Left Column: Questions (8 columns) */}
+                    <div className="lg:col-span-8 flex flex-col gap-10">
+                        {/* Technical Questions */}
+                        <div>
+                            <h2 className="font-headline-md text-headline-md font-semibold border-b border-border-subtle pb-4 mb-6">Technical Questions</h2>
+                            <div className="flex flex-col gap-6">
+                                {report.technicalquestions.map((item, index) => (
+                                    <div key={index} className="bg-surface-card border border-border-subtle rounded-xl p-8 hover:border-[#444] transition-colors">
+                                        <div className="flex items-center gap-3 mb-4">
+                                            <span className="text-brand-red font-bold text-lg border-b-2 border-brand-red pb-1">Q{index + 1}</span>
+                                        </div>
+                                        <h3 className="font-headline-sm text-headline-sm mb-6 text-on-surface">{item.question}</h3>
+                                        <div className="space-y-6">
+                                            <div className="border-t border-border-subtle pt-4">
+                                                <p className="text-text-muted text-xs uppercase tracking-widest font-semibold mb-2">Intention</p>
+                                                <p className="text-on-surface-variant text-body-md">{item.intention}</p>
+                                            </div>
+                                            <div className="border-t border-border-subtle pt-4">
+                                                <p className="text-text-muted text-xs uppercase tracking-widest font-semibold mb-2">Answer</p>
+                                                <p className="text-on-surface-variant text-body-md leading-relaxed">{item.answer}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
 
-              <div className='question-list'>
-                {report.behaviourquestions.map((item, index) => (
-                  <article key={index} className='question-card'>
-                    <p className='question-number'>B{index + 1}</p>
-                    <h3>{item.question}</h3>
-                    <div className='answer-block'>
-                      <span className='label'>Intention</span>
-                      <p>{item.intention}</p>
+                        {/* Behavioral Questions */}
+                        {report.behaviourquestions && report.behaviourquestions.length > 0 && (
+                            <div>
+                                <h2 className="font-headline-md text-headline-md font-semibold border-b border-border-subtle pb-4 mb-6 mt-4">Behavioral Questions</h2>
+                                <div className="flex flex-col gap-6">
+                                    {report.behaviourquestions.map((item, index) => (
+                                        <div key={index} className="bg-surface-card border border-border-subtle rounded-xl p-8 hover:border-[#444] transition-colors">
+                                            <div className="flex items-center gap-3 mb-4">
+                                                <span className="text-brand-red font-bold text-lg border-b-2 border-brand-red pb-1">B{index + 1}</span>
+                                            </div>
+                                            <h3 className="font-headline-sm text-headline-sm mb-6 text-on-surface">{item.question}</h3>
+                                            <div className="space-y-6">
+                                                <div className="border-t border-border-subtle pt-4">
+                                                    <p className="text-text-muted text-xs uppercase tracking-widest font-semibold mb-2">Intention</p>
+                                                    <p className="text-on-surface-variant text-body-md">{item.intention}</p>
+                                                </div>
+                                                <div className="border-t border-border-subtle pt-4">
+                                                    <p className="text-text-muted text-xs uppercase tracking-widest font-semibold mb-2">Answer</p>
+                                                    <p className="text-on-surface-variant text-body-md leading-relaxed">{item.answer}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
-                    <div className='answer-block'>
-                      <span className='label'>Answer</span>
-                      <p>{item.answer}</p>
+
+                    {/* Right Column: Skill Gaps & Plan (4 columns) */}
+                    <div className="lg:col-span-4 flex flex-col gap-10">
+                        {/* Skill Gaps Section */}
+                        <div>
+                            <h2 className="font-headline-md text-headline-md font-semibold border-b border-border-subtle pb-4 mb-6">Skill Gaps</h2>
+                            <div className="flex flex-col gap-4">
+                                {report.skillgap.map((skill, index) => (
+                                    <div key={index} className="bg-surface-card border border-border-subtle rounded-lg p-4 flex items-center justify-between">
+                                        <span className="font-body-md font-semibold text-on-surface">{skill.skill}</span>
+                                        <span className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${getSeverityStyles(skill.severity)}`}>
+                                            {skill.severity}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Preparation Plan Section */}
+                        <div>
+                            <h2 className="font-headline-md text-headline-md font-semibold border-b border-border-subtle pb-4 mb-6">Preparation Plan</h2>
+                            <div className="flex flex-col gap-6">
+                                {report.preparationplan.map((plan, index) => (
+                                    <div key={index} className="bg-surface-card border border-border-subtle rounded-xl p-6 relative overflow-hidden group hover:border-brand-red transition-colors">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-brand-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        <h4 className="font-semibold mb-2 flex items-center gap-2 text-on-surface">
+                                            <span className="material-symbols-outlined text-brand-red text-sm">auto_awesome</span>
+                                            Day {plan.day}: {plan.focus}
+                                        </h4>
+                                        <ul className="text-sm text-on-surface-variant leading-relaxed mb-4 list-disc list-inside">
+                                            {plan.task.map((task, idx) => (
+                                                <li key={idx} className="mb-1">{task}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <aside className='right-column'>
-            <div className='section-card compact'>
-              <div className='section-header'>
-                <h2>Skill Gaps</h2>
-              </div>
-
-              <ul className='skill-list'>
-                {report.skillgap.map((skill, index) => (
-                  <li key={index} className={`skill-item ${skill.severity}`}>
-                    <span>{skill.skill}</span>
-                    <em>{skill.severity}</em>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className='section-card compact'>
-              <div className='section-header'>
-                <h2>Preparation Plan</h2>
-              </div>
-
-              <div className='plan-list'>
-                {report.preparationplan.map((plan) => (
-                  <article key={plan.day} className='plan-card'>
-                    <div className='day-pill'>Day {plan.day}</div>
-                    <h3>{plan.focus}</h3>
-                    <ul>
-                      {plan.task.map((task, idx) => (
-                        <li key={idx}>{task}</li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </aside>
-        </section>
-      </div>
-    </main>
-  );
+                </div>
+            </main>
+        </DashboardLayout>
+    );
 };
 
 export default Interview;

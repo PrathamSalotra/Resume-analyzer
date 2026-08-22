@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Login - Interview AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "secondary-container": "#474746",
+                        "primary": "#ffb4ac",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface-bright": "#38393a",
+                        "on-primary": "#690007",
+                        "border-subtle": "#333333",
+                        "primary-container": "#ff544c",
+                        "surface-tint": "#ffb4ac",
+                        "text-muted": "#666666",
+                        "surface-container-highest": "#333535",
+                        "surface-main": "#121414",
+                        "surface-container-low": "#1a1c1c",
+                        "outline": "#ac8884",
+                        "secondary": "#c8c6c5",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed": "#ffdad6",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "surface": "#121414",
+                        "text-on-variant": "#E6BDB9",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#303030",
+                        "surface-variant": "#333535",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-secondary": "#313030",
+                        "on-primary-container": "#5c0005",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container": "#1e2020",
+                        "outline-variant": "#5c403c",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-container-lowest": "#0d0e0f",
+                        "on-primary-fixed": "#410002",
+                        "surface-container-high": "#282a2b",
+                        "tertiary": "#c8c6c6",
+                        "inverse-primary": "#bf0617",
+                        "on-background": "#e2e2e2",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-card": "#1A1A1A",
+                        "inverse-on-surface": "#2f3131",
+                        "on-primary-fixed-variant": "#93000e",
+                        "on-surface": "#e2e2e2",
+                        "on-tertiary-container": "#2a2a2a",
+                        "surface-dim": "#121414",
+                        "background": "#121414",
+                        "on-surface-variant": "#e6bdb9",
+                        "tertiary-container": "#929090",
+                        "tertiary-fixed": "#e4e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "element-gap": "0.75rem",
+                        "container-padding": "2rem",
+                        "sidebar-width": "16rem",
+                        "stack-gap": "1.5rem",
+                        "grid-gutter": "2rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-lg": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121414;
+            /* surface-main */
+            color: #e2e2e2;
+            /* on-surface */
+        }
+
+        .btn-primary {
+            background-color: #E62E2E;
+            /* Custom red from guidance */
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 14px 0 rgba(230, 46, 46, 0.39);
+        }
+
+        .input-field {
+            background-color: #1A1A1A;
+            border: 1px solid #333333;
+            color: #e2e2e2;
+            transition: border-color 0.2s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #E62E2E;
+            box-shadow: none;
+        }
+
+        .input-field::placeholder {
+            color: #666666;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden bg-surface-main">
+    <!-- Background Image Reference -->
+
+    <!-- Login Container -->
+    <div class="relative z-10 w-full max-w-md p-container-padding">
+        <!-- Brand Logo Area -->
+        <div class="flex justify-center mb-10">
+            <h1 class="font-headline-md text-headline-md text-primary">Interview AI</h1>
+        </div>
+        <!-- Login Card -->
+        <div class="bg-surface-card rounded-lg p-8 border border-border-subtle shadow-[0_8px_30px_rgb(0,0,0,0.5)]">
+            <h2 class="font-headline-sm text-headline-sm text-on-surface mb-6 text-center">Welcome Back</h2>
+            <form action="#" class="space-y-stack-gap" method="POST">
+                <!-- Email Field -->
+                <div>
+                    <label class="block font-label-caps text-label-caps text-text-muted mb-2 uppercase"
+                        for="email">Email Address</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute inset-y-0 left-0 pl-3 flex items-center text-text-muted pointer-events-none">mail</span>
+                        <input
+                            class="input-field block w-full pl-10 pr-3 py-3 rounded text-body-md font-body-md focus:ring-0"
+                            id="email" name="email" placeholder="you@company.com" required="" type="email">
+                    </div>
+                </div>
+                <!-- Password Field -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block font-label-caps text-label-caps text-text-muted uppercase"
+                            for="password">Password</label>
+                        <a class="font-label-caps text-label-caps text-primary hover:text-primary-fixed-dim transition-colors"
+                            href="#">Forgot Password?</a>
+                    </div>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute inset-y-0 left-0 pl-3 flex items-center text-text-muted pointer-events-none">lock</span>
+                        <input
+                            class="input-field block w-full pl-10 pr-3 py-3 rounded text-body-md font-body-md focus:ring-0"
+                            id="password" name="password" placeholder="••••••••" required="" type="password">
+                    </div>
+                </div>
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button
+                        class="btn-primary w-full py-3 rounded font-body-lg text-body-lg font-bold flex justify-center items-center gap-2"
+                        type="submit">
+                        <span class="">Login</span>
+                        <span class="material-symbols-outlined text-sm">login</span>
+                    </button>
+                </div>
+            </form>
+            <!-- Register Link -->
+            <div class="mt-8 text-center">
+                <p class="font-body-md text-body-md text-text-muted">
+                    Don't have an account?
+                    <a class="text-primary hover:text-primary-fixed-dim font-semibold transition-colors"
+                        href="#">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

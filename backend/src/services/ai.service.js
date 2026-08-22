@@ -62,7 +62,7 @@ async function generateresumepdf({ resume, selfdescription, jobdescription }) {
                     the resume should not be lengthy, is should be between 1-2 pages long.`
 
     const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
+        model: "gemini-3.6-flash",
         contents: prompt,
         config: {
             responseMimeType: "application/json",

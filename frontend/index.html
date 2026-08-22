@@ -1,12 +1,162 @@
 <!doctype html>
-<html lang="en">
+<html class="dark" lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vite-project</title>
+    <title>Interview AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#121414",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "outline-variant": "#5c403c",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary-fixed": "#ffdad6",
+                        "surface-container-highest": "#333535",
+                        "primary-container": "#ff544c",
+                        "on-primary-fixed": "#410002",
+                        "surface-container-high": "#282a2b",
+                        "surface-variant": "#333535",
+                        "inverse-on-surface": "#2f3131",
+                        "surface-container-low": "#1a1c1c",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#474746",
+                        "secondary-fixed": "#e4e2e1",
+                        "inverse-primary": "#bf0617",
+                        "on-primary-container": "#5c0005",
+                        "surface-tint": "#ffb4ac",
+                        "secondary": "#c8c6c5",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary": "#313030",
+                        "outline": "#ac8884",
+                        "tertiary": "#c8c6c5",
+                        "on-surface": "#e2e2e2",
+                        "on-tertiary-container": "#2a2a2a",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-surface-variant": "#e6bdb9",
+                        "tertiary-container": "#929090",
+                        "on-background": "#e2e2e2",
+                        "on-primary-fixed-variant": "#93000e",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "on-secondary-fixed-variant": "#474746",
+                        "primary": "#ffb4ac",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-secondary": "#303030",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-bright": "#37393a",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary": "#690007",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#1e2020",
+                        "surface-dim": "#121414",
+                        "surface": "#121414",
+                        "border-subtle": "#333333",
+                        "text-muted": "#666666",
+                        "surface-main": "#121414",
+                        "text-on-variant": "#E6BDB9",
+                        "surface-card": "#1A1A1A",
+                        "brand-red": "#E62E2E"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "2rem",
+                        "stack-gap": "1.5rem",
+                        "grid-gutter": "2rem",
+                        "element-gap": "0.75rem",
+                        "sidebar-width": "16rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #121414;
+            color: #e2e2e2;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .btn-primary {
+            background-color: #E62E2E;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 14px 0 rgba(230, 46, 46, 0.39);
+        }
+
+        .input-field {
+            background-color: #1A1A1A;
+            border: 1px solid #333333;
+            color: #e2e2e2;
+            transition: border-color 0.2s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #E62E2E;
+            box-shadow: none;
+        }
+
+        .input-field::placeholder {
+            color: #666666;
+        }
+    </style>
   </head>
-  <body>
+  <body class="bg-background text-on-background min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

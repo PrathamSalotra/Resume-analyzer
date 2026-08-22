@@ -71,5 +71,17 @@ async function generatepdffromhtmlcontroller(req, res) {
     })
     res.send(pdfbuffer)
 }
+async function deletereportcontroller(req, res) {
+    const { interviewid } = req.params;
+    const deletedreport = await interviewreportmodel.findOneAndDelete({ _id: interviewid, user: req.user._id });
+    if (!deletedreport) {
+        return res.status(404).json({
+            message: "Interview report not found or unauthorized"
+        });
+    }
+    res.status(200).json({
+        message: "Interview report deleted successfully"
+    });
+}
 
-module.exports = { generateinterviewreportcontroller, getinterviewreportbyidcontroller, getallinterviewreportcontroller, generatepdffromhtmlcontroller }
+module.exports = { generateinterviewreportcontroller, getinterviewreportbyidcontroller, getallinterviewreportcontroller, generatepdffromhtmlcontroller, deletereportcontroller }

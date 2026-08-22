@@ -64,12 +64,8 @@ async function generatepdffromhtmlcontroller(req, res) {
     }
 
     const { resume, jobdescription, selfdescription } = interviewreport
-    const pdfbuffer = await generateresumepdf({ resume, jobdescription, selfdescription })
-    res.set({
-        "content-type": "application/pdf",
-        "content-disposition": `attachment; filename=resume_${interviewid}.pdf`
-    })
-    res.send(pdfbuffer)
+    const htmlString = await generateresumepdf({ resume, jobdescription, selfdescription })
+    res.status(200).json({ html: htmlString })
 }
 async function deletereportcontroller(req, res) {
     const { interviewid } = req.params;

@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require('@google/genai')
 const { z } = require('zod')
-const puppeteer = require('puppeteer')
+
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API
@@ -70,27 +70,7 @@ async function generateresumepdf({ resume, selfdescription, jobdescription }) {
         }
     })
     const jsoncontent = JSON.parse(response.text)
-    const pdfbuffer = await generatepdffromhtml(jsoncontent.html)
-    return pdfbuffer
-}
-
-async function generatepdffromhtml(htmlcontent) {
-    const browser = await puppeteer.launch({
-        args: ['--no-sandbox', '--disable-setuid-sandbox']
-    })
-    const page = await browser.newPage()
-    await page.setContent(htmlcontent, { waitUntil: "networkidle0" })
-    const pdfbuffer = await page.pdf({
-        format: "A4",
-        margin: {
-            top: "10mm",
-            right: "10mm",
-            bottom: "10mm",
-            left: "10mm",
-        }
-    })
-    await browser.close()
-    return pdfbuffer
+    return jsoncontent.html
 }
 
 module.exports = { generateinterviewreport, generateresumepdf }

@@ -57,15 +57,15 @@ export const useinterview = () => {
         setloading(true)
         let result = null
         try {
-            result = await generatepdf(interviewid)
-            const url = window.URL.createObjectURL(new Blob([result], { type: 'application/pdf' }))
-            const link = document.createElement("a")
-            link.href = url
-            link.download = `interview_report_${interviewid}.pdf`
-            document.body.appendChild(link)
-            link.click()
-            link.remove()
-            window.URL.revokeObjectURL(url)
+            const result = await generatepdf(interviewid)
+            if (result && result.html) {
+                const printWindow = window.open('', '', 'height=800,width=800');
+                printWindow.document.write(result.html);
+                printWindow.document.close();
+                printWindow.onload = () => {
+                    printWindow.print();
+                }
+            }
         }
         catch (err) {
             console.log(err)

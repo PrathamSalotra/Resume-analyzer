@@ -64,16 +64,6 @@ export const DashboardLayout = ({ children }) => {
                         <div className="md:hidden font-headline-md text-headline-md font-black tracking-tight text-primary">Interview AI</div>
                     </div>
                     
-                    <div className="hidden md:flex flex-1 max-w-xl ml-4">
-                        <div className="relative w-full">
-                            <span className="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant text-sm">search</span>
-                            <input
-                                className="w-full bg-[#1A1A1A] border border-[#333333] rounded-full py-2 pl-10 pr-4 text-on-background placeholder:text-[#666666] focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all text-sm"
-                                placeholder="Search evaluations..." type="text" 
-                            />
-                        </div>
-                    </div>
-
                     <div className="flex items-center gap-6 ml-auto">
                         <div className="flex items-center gap-4 text-on-surface-variant">
                             <button className="opacity-80 hover:opacity-100 hover:text-primary transition-colors">

@@ -55,21 +55,25 @@ export const useinterview = () => {
 
     const generatepdffromhtml = async (interviewid) => {
         setloading(true)
-        let result = null
         try {
             const result = await generatepdf(interviewid)
             if (result && result.html) {
-                const iframe = document.createElement('iframe');
-                iframe.style.display = 'none';
-                document.body.appendChild(iframe);
-                iframe.contentDocument.write(result.html);
-                iframe.contentDocument.close();
-                setTimeout(() => {
-                    iframe.contentWindow.print();
-                    setTimeout(() => {
-                        document.body.removeChild(iframe);
-                    }, 2000);
-                }, 500);
+                // Import html2pdf dynamically to prevent Vite SSR issues if any, though it's client-side
+                const html2pdf = (await import('html2pdf.js')).default;
+                
+                const container = document.createElement('div');
+                container.innerHTML = result.html;
+                
+                const opt = {
+                    margin:       10,
+                    filename:     `interview_report_${interviewid}.pdf`,
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                
+                // html2pdf can directly process the DOM element
+                html2pdf().set(opt).from(container).save();
             }
         }
         catch (err) {
